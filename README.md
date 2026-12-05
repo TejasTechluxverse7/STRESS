@@ -1,6 +1,16 @@
-# Counterfactual Disentanglement of Stress from Exertion Using Wrist-Wearable Physiological Signals
+<div align="center">
 
-A research-grade biomedical signal processing, counterfactual representation learning, and identifiability-aware modeling system that disentangles **psychological stress** from **physical exertion** using wrist-wearable Empatica E4 physiology (**BVP**, **EDA**, **TEMP**, **ACC**), audited under strict **26-subject Leave-One-Subject-Out (LOSO)** validation.
+<img src="assets/syntra_logo.png" alt="SYNTRA — Signal disentanglement for physiological state recognition" width="760" />
+
+# SYNTRA
+
+**Signal disentanglement for physiological state recognition**
+
+*Counterfactual Disentanglement of Stress from Exertion Using Wrist-Wearable Physiological Signals*
+
+</div>
+
+SYNTRA is a research-grade biomedical signal processing, counterfactual representation learning, and identifiability-aware modeling system that disentangles **psychological stress** from **physical exertion** using wrist-wearable Empatica E4 physiology (**BVP**, **EDA**, **TEMP**, **ACC**), audited under strict **26-subject Leave-One-Subject-Out (LOSO)** validation.
 
 ---
 
@@ -193,6 +203,8 @@ Every claim unsupported by WESAD + PPG-DaLiA alone is explicitly restricted here
 
 ```text
 F:\STRESS\
+├── assets/
+│   └── syntra_logo.png            # SYNTRA project banner & emblem
 ├── configs/
 │   ├── default.yaml               # Master hyperparameters, seed=42, filtering & architecture specs
 │   └── ablation_configs.yaml      # Controlled ablation configurations
