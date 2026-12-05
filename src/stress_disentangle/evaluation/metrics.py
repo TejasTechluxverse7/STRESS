@@ -16,6 +16,7 @@ from sklearn.metrics import (
     r2_score,
     roc_auc_score,
 )
+from statsmodels.stats.multitest import multipletests
 
 
 def compute_ece(y_true: np.ndarray, y_prob: np.ndarray, n_bins: int = 10) -> float:
@@ -67,6 +68,7 @@ def compute_binary_metrics(
         "auroc": auroc,
         "auprc": auprc,
         "f1": float(f1_score(y_t, y_hat, zero_division=0)),
+        "macro_f1": float(f1_score(y_t, y_hat, average="macro", zero_division=0)) if len(y_t) > 0 else float("nan"),
         "balanced_accuracy": float(balanced_accuracy_score(y_t, y_hat)) if len(y_t) > 0 else float("nan"),
         "accuracy": float(accuracy_score(y_t, y_hat)) if len(y_t) > 0 else float("nan"),
         "sensitivity": sens,
@@ -192,3 +194,33 @@ def paired_significance_test(
         "cohens_d": cohens_d_paired(a, b),
         "cliffs_delta": cliffs_delta(a, b),
     }
+
+
+def holm_bonferroni_correction(p_values: list[float] | np.ndarray) -> list[float]:
+    """Apply Holm-Bonferroni step-down family-wise error correction preserving NaNs."""
+    arr = np.asarray(p_values, dtype=np.float64)
+    out = np.full_like(arr, float("nan"))
+    finite_idx = np.where(np.isfinite(arr))[0]
+    if len(finite_idx) > 0:
+        _, adj, _, _ = multipletests(arr[finite_idx], method="holm")
+        out[finite_idx] = adj
+    return out.tolist()
+
+
+def paired_wilcoxon_holm(
+    ref_values: np.ndarray,
+    comparisons: dict[str, np.ndarray],
+) -> dict[str, dict[str, float]]:
+    """Run paired Wilcoxon signed-rank tests against multiple models with Holm correction."""
+    raw_results: dict[str, dict[str, float]] = {}
+    names = list(comparisons.keys())
+    p_list: list[float] = []
+    for name in names:
+        res = paired_significance_test(ref_values, comparisons[name])
+        raw_results[name] = res
+        p_list.append(res["wilcoxon_p"])
+    holm_ps = holm_bonferroni_correction(p_list)
+    for name, ph in zip(names, holm_ps):
+        raw_results[name]["wilcoxon_p_holm"] = float(ph)
+    return raw_results
+

@@ -5,6 +5,7 @@ from .classical_baselines import ClassicalBaselineSuite
 from .deep_baselines import CNNLSTMModel, DeepBaselineTrainer, PhysioTransformerModel, Res1DCNNModel
 from .disentangled_model import CounterfactualDisentanglementNet, DisentangledTrainer
 from .residuals import compute_physiological_residuals
+from .shortcut_baselines import ShortcutAuditModel, build_protocol_position_features
 
 __all__ = [
     "ClassicalBaselineSuite",
@@ -16,4 +17,6 @@ __all__ = [
     "compute_physiological_residuals",
     "CounterfactualDisentanglementNet",
     "DisentangledTrainer",
+    "ShortcutAuditModel",
+    "build_protocol_position_features",
 ]

@@ -45,6 +45,19 @@ In every Leave-One-Subject-Out (LOSO) fold (`LeakageSafeNormalizer`), physiologi
 4. **Counterfactual Latent Swapping (`counterfactual.py`)**:
    Within training batches only, swapped pairs $(z_{\text{activity}}^{(\pi)}, z_{\text{affect}})$ are decoded to counterfactual physiology $\hat{x}_{\text{phys}}^{\text{cf}}$, residualized against $x_{\text{act}}^{(\pi)}$, and re-encoded to enforce cycle consistency, attribute invariance, and synthetic mixed-condition joint calibration. Counterfactual samples are strictly excluded from real test splits.
 
-## 5. Temporal Causal Discovery
+## 5. Observational Lagged Conditional Dependencies and Counterfactual Swapping
 
-Condition-specific trajectories (5s stride) are analyzed using panel **PCMCI** (two-stage $\text{PC}_1$ condition selection + Momentary Conditional Independence partial correlation across lags $\tau \in \{1,\dots,6\}$ with Benjamini–Hochberg FDR correction at $q < 0.05$) and **Linear-Gaussian Transfer Entropy** with circular-shift surrogate permutation testing.
+Condition-specific trajectories (5s stride) are analyzed using panel **PCMCI** (two-stage $\text{PC}_1$ condition selection + Momentary Conditional Independence partial correlation across lags $\tau \in \{1,\dots,6\}$ with Benjamini–Hochberg FDR correction at $q < 0.05$) and **Linear-Gaussian Transfer Entropy** with circular-shift surrogate permutation testing. Because these series are observational (not physical interventions), PCMCI and Transfer Entropy outputs represent **lagged conditional temporal dependencies**, not identified causal effects. Mechanistic interventional claims are restricted strictly to latent-space counterfactual perturbations (`counterfactual.py`), flagged `is_real = False`.
+
+## 6. Identifiability-Aware Stress Detectability & Selective Abstention
+
+During vigorous physical exertion, sympathetic cardiac acceleration and sweating mask subtle psychological stress signatures, inflating activity-conditioned prediction variance $\hat{\sigma}^2(a)$ and predicted exertion intensity $\hat{I}(z_{\text{activity}})$. To quantify this observability bottleneck (`disentangled_model.py`):
+- A detached head outputs stress correctness logit $\ell_{\text{det}}(x) = h_{\text{id}}(\text{sg}[z_{\text{activity}}, z_{\text{affect}}, \log \bar{\sigma}(a), \hat{I}, 4p_s(1-p_s)])$, trained strictly against whether the detached classifier is correct on stress-labeled training windows ($c_{\text{conf}} = \sigma(\ell_{\text{det}})$).
+- Baseline non-exertion uncertainty $\sigma_{\text{base}}$ is anchored strictly on training-fold non-exertion windows (`y_exertion != 1`).
+- Final detectability combines correctness confidence with an exertion-masking attenuation factor:
+  $$d(x) = \text{clip}\!\left(c_{\text{conf}}(x) \cdot \exp\big(-\alpha_{\sigma}\max(0, \bar{\sigma}(a) - \sigma_{\text{base}}) - \alpha_I \hat{I}\big),\; 0,\; 1\right) \in [0, 1]$$
+- Selective abstention declines to emit a stress alarm whenever $d(x) < \tau$, calibrated either on a training-fold WESAD quantile (`tau_q15_train`, 15th percentile) or fixed operating points ($\tau \in \{0.50, 0.60\}$).
+
+## 7. Confound Audit & Multiple-Hypothesis Protocol (`shortcut_baselines.py`, `metrics.py`)
+
+Under strict Leave-One-Subject-Out (LOSO) splits, target models are audited against non-physiological shortcut baselines fit on training folds only (`protocol_position`, `dataset_id`, `acc_only`, `subject_id`, and `all_confounds`). Paired subject-level Wilcoxon signed-rank tests across held-out subjects use Holm–Bonferroni family-wise error correction (`paired_wilcoxon_holm`).

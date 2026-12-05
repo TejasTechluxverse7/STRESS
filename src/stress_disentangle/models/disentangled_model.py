@@ -97,6 +97,15 @@ class CounterfactualDisentanglementNet(nn.Module):
             nn.Linear(z_aff_dim, 32), nn.GELU(), nn.Linear(32, 1)
         )
 
+        # Upgrade 2: Identifiability / Detectability Head (detached inputs so task latents stay pure)
+        self.identifiability_head = nn.Sequential(
+            nn.Linear(z_act_dim + z_aff_dim + 3, 32),
+            nn.LayerNorm(32),
+            nn.GELU(),
+            nn.Linear(32, 1),
+        )
+        self.register_buffer("base_sigma_phys", torch.tensor(1.0, dtype=torch.float32))
+
     def encode(
         self, x_act: torch.Tensor, x_phys: torch.Tensor, r_phys: torch.Tensor
     ) -> tuple[torch.Tensor, torch.Tensor]:
@@ -131,12 +140,54 @@ class CounterfactualDisentanglementNet(nn.Module):
             "intensity": intens,
         }
 
+    def compute_detectability(
+        self,
+        z_act: torch.Tensor,
+        z_aff: torch.Tensor,
+        p_stress: torch.Tensor,
+        intens: torch.Tensor,
+        var_phys: torch.Tensor | None = None,
+        alpha_var: float = 0.75,
+        alpha_int: float = 1.60,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Estimate stress identifiability / detectability in [0, 1].
+
+        Combines calibrated correctness confidence from detached latents with
+        exertion-masking attenuation driven by predicted activity physiological
+        uncertainty sigma(a) and exertion intensity.
+        """
+        if var_phys is None:
+            sigma_mean = torch.ones_like(p_stress) * self.base_sigma_phys
+        else:
+            sigma_mean = torch.sqrt(torch.mean(var_phys, dim=-1) + 1e-4)
+
+        log_sig = torch.log(sigma_mean + 1e-4).unsqueeze(-1)
+        margin_u = (4.0 * p_stress * (1.0 - p_stress)).detach().unsqueeze(-1)
+        det_in = torch.cat(
+            [z_act.detach(), z_aff.detach(), log_sig.detach(), intens.detach().unsqueeze(-1), margin_u],
+            dim=-1,
+        )
+        logit_det = self.identifiability_head(det_in).squeeze(-1)
+        c_conf = torch.sigmoid(logit_det)
+
+        excess_sigma = torch.clamp(sigma_mean - self.base_sigma_phys, min=0.0).detach()
+        masking = torch.exp(-alpha_var * excess_sigma - alpha_int * torch.clamp(intens.detach(), min=0.0))
+        detectability = torch.clamp(c_conf * masking, min=0.0, max=1.0)
+        return detectability, logit_det, masking
+
     def forward(
-        self, x_act: torch.Tensor, x_phys: torch.Tensor, r_phys: torch.Tensor
+        self,
+        x_act: torch.Tensor,
+        x_phys: torch.Tensor,
+        r_phys: torch.Tensor,
+        var_phys: torch.Tensor | None = None,
     ) -> dict[str, torch.Tensor]:
         z_act, z_aff = self.encode(x_act, x_phys, r_phys)
         preds = self.predict_from_latents(z_act, z_aff)
         x_phys_hat = self.decode_physiology(z_act, z_aff)
+        detectability, logit_det, masking = self.compute_detectability(
+            z_act, z_aff, preds["p_stress"], preds["intensity"], var_phys=var_phys
+        )
 
         adv_aff = self.adv_exert_from_aff(self.grl(z_aff))
         adv_act_stress = self.adv_stress_from_act(self.grl(z_act)).squeeze(-1)
@@ -147,6 +198,9 @@ class CounterfactualDisentanglementNet(nn.Module):
                 "z_activity": z_act,
                 "z_affect": z_aff,
                 "x_phys_hat": x_phys_hat,
+                "detectability": detectability,
+                "logit_detectability": logit_det,
+                "exertion_masking_factor": masking,
                 "adv_exert_logit": adv_aff[:, 0],
                 "adv_intens_pred": torch.sigmoid(adv_aff[:, 1]),
                 "adv_stress_logit": adv_act_stress,
@@ -231,6 +285,13 @@ class DisentangledTrainer:
         neg_e = max(float(np.sum(y_exertion[e_valid] == 0)), 1.0)
         pos_w_e = torch.tensor([neg_e / pos_e], device=self.device, dtype=torch.float32)
 
+        # Anchor base physiological uncertainty strictly from training-fold non-exertion windows
+        rest_tr = y_exertion != 1
+        if not np.any(rest_tr):
+            rest_tr = np.ones(len(var_phys), dtype=bool)
+        base_sig = float(np.median(np.sqrt(np.mean(var_phys[rest_tr], axis=1) + 1e-4)))
+        self.model.base_sigma_phys.fill_(base_sig)
+
         xa_all = torch.from_numpy(x_act).float().to(self.device)
         xp_all = torch.from_numpy(x_phys).float().to(self.device)
         rp_all = torch.from_numpy(r_input).float().to(self.device)
@@ -265,7 +326,7 @@ class DisentangledTrainer:
                 ib = ib_all[b_idx]
                 db = db_all[b_idx]
 
-                out = self.model(xa, xp, rp)
+                out = self.model(xa, xp, rp, var_phys=var_b)
                 ms = sb >= 0
                 me = eb >= 0
                 mi = ib >= 0.0
@@ -273,6 +334,15 @@ class DisentangledTrainer:
                 loss_s = masked_bce_with_logits(out["logit_stress"], sb, ms, pos_weight=pos_w_s)
                 loss_e = masked_bce_with_logits(out["logit_exertion"], eb, me, pos_weight=pos_w_e)
                 loss_i = F.smooth_l1_loss(out["intensity"][mi], ib[mi]) if torch.any(mi) else torch.tensor(0.0, device=self.device)
+
+                # Train identifiability confidence head on detached stress correctness (no task interference)
+                if torch.any(ms):
+                    correct_s = ((out["p_stress"].detach() >= 0.5).long() == sb).float()
+                    loss_det = F.binary_cross_entropy_with_logits(
+                        out["logit_detectability"][ms], correct_s[ms]
+                    )
+                else:
+                    loss_det = torch.tensor(0.0, device=self.device)
 
                 # Observed non-mixed joint calibration (when both S and E known on real sample, e.g. WESAD S=0/1, E=0 -> joint=0)
                 m_real_joint = ms & me
@@ -325,7 +395,7 @@ class DisentangledTrainer:
                 else:
                     loss_cf = torch.tensor(0.0, device=self.device)
 
-                total = loss_task + w_recon * loss_recon + w_hsic * loss_hsic + loss_adv + loss_cf
+                total = loss_task + 0.5 * loss_det + w_recon * loss_recon + w_hsic * loss_hsic + loss_adv + loss_cf
 
                 opt.zero_grad()
                 total.backward()
@@ -349,6 +419,7 @@ class DisentangledTrainer:
         x_act: np.ndarray,
         x_phys: np.ndarray,
         r_phys: np.ndarray,
+        var_phys: np.ndarray | None = None,
         batch_size: int = 256,
     ) -> dict[str, np.ndarray]:
         self.model.eval()
@@ -358,6 +429,8 @@ class DisentangledTrainer:
             "p_exertion": [],
             "p_joint": [],
             "exertion_intensity": [],
+            "detectability": [],
+            "exertion_masking_factor": [],
             "z_activity": [],
             "z_affect": [],
             "x_phys_hat": [],
@@ -366,11 +439,18 @@ class DisentangledTrainer:
             xa = torch.from_numpy(x_act[i : i + batch_size]).float().to(self.device)
             xp = torch.from_numpy(x_phys[i : i + batch_size]).float().to(self.device)
             rp = torch.from_numpy(r_input[i : i + batch_size]).float().to(self.device)
-            res = self.model(xa, xp, rp)
+            vp = (
+                torch.from_numpy(var_phys[i : i + batch_size]).float().to(self.device)
+                if var_phys is not None
+                else None
+            )
+            res = self.model(xa, xp, rp, var_phys=vp)
             out_dict["p_stress"].append(res["p_stress"].cpu().numpy())
             out_dict["p_exertion"].append(res["p_exertion"].cpu().numpy())
             out_dict["p_joint"].append(res["p_joint"].cpu().numpy())
             out_dict["exertion_intensity"].append(res["intensity"].cpu().numpy())
+            out_dict["detectability"].append(res["detectability"].cpu().numpy())
+            out_dict["exertion_masking_factor"].append(res["exertion_masking_factor"].cpu().numpy())
             out_dict["z_activity"].append(res["z_activity"].cpu().numpy())
             out_dict["z_affect"].append(res["z_affect"].cpu().numpy())
             out_dict["x_phys_hat"].append(res["x_phys_hat"].cpu().numpy())

@@ -77,6 +77,29 @@ def main() -> None:
     table1 = pd.read_csv(results_dir / "table1_loso_comparison.csv")
     assert len(table1) == len(summaries), "Table 1 row count mismatch!"
 
+    # Verify journal upgrade outputs when present
+    upg_oof_path = results_dir / "oof_upgrades.npz"
+    if upg_oof_path.exists():
+        u = np.load(upg_oof_path, allow_pickle=False)
+        assert np.all(u["is_real"].astype(bool)), "CRITICAL: Non-real windows in upgrade OOF!"
+        u_s = u["y_stress"] >= 0
+        u_ex = (u["dataset_ids"] == "ppg_dalia") & (u["y_exertion"] == 1)
+        for u_file in ["upgrade1_confound_audit.json", "upgrade3_residual_ablation.json"]:
+            with open(results_dir / u_file, "r", encoding="utf-8") as f:
+                u_json = json.load(f)
+            for m_name, m_dict in u_json["summaries"].items():
+                p_s = u[f"{m_name}__p_stress"]
+                recalc_f1 = float(f1_score(u["y_stress"][u_s], (p_s[u_s] >= 0.5).astype(int), average="macro", zero_division=0))
+                rep_f1 = m_dict["pooled_stress"]["macro_f1"]
+                assert abs(recalc_f1 - rep_f1) < 1e-6, f"{m_name} Macro-F1 mismatch: {recalc_f1} vs {rep_f1}"
+                recalc_fpr = float(np.mean(p_s[u_ex] >= 0.5))
+                rep_fpr = m_dict["pooled_ex_stress_fpr"]
+                assert abs(recalc_fpr - rep_fpr) < 1e-6, f"{m_name} Ex-FPR mismatch"
+        for fig_prefix in ["fig11_", "fig12_", "fig13_"]:
+            assert any(name.startswith(fig_prefix) for name in pngs), f"Missing PNG {fig_prefix}*"
+            assert any(name.startswith(fig_prefix) for name in pdfs), f"Missing PDF {fig_prefix}*"
+        print("UPGRADE OUTPUTS INDEPENDENTLY VERIFIED (tables 3-5, figures 11-13)!")
+
     print(f"INDEPENDENT VERIFICATION PASSED for models {checks} and {len(pngs)} figures!")
 
 

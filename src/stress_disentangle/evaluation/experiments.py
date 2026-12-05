@@ -417,7 +417,7 @@ def run_loso_benchmark(
                     dataset.y_intensity[tr],
                     domain_arr[tr],
                 )
-                pred = d_trainer.predict(prep.x_act_test, prep.x_phys_test, prep.r_test)
+                pred = d_trainer.predict(prep.x_act_test, prep.x_phys_test, prep.r_test, var_phys=prep.var_test)
                 oof_preds[m_name]["p_stress"][te] = pred["p_stress"]
                 oof_preds[m_name]["p_exertion"][te] = pred["p_exertion"]
                 oof_preds[m_name]["p_joint"][te] = pred["p_joint"]
