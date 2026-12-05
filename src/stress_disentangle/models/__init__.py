@@ -1,0 +1,19 @@
+"""Model architectures: classical baselines, deep sequence baselines, activity-physiology, and counterfactual disentanglement."""
+
+from .activity_physiology import ActivityPhysiologyPredictor
+from .classical_baselines import ClassicalBaselineSuite
+from .deep_baselines import CNNLSTMModel, DeepBaselineTrainer, PhysioTransformerModel, Res1DCNNModel
+from .disentangled_model import CounterfactualDisentanglementNet, DisentangledTrainer
+from .residuals import compute_physiological_residuals
+
+__all__ = [
+    "ClassicalBaselineSuite",
+    "Res1DCNNModel",
+    "CNNLSTMModel",
+    "PhysioTransformerModel",
+    "DeepBaselineTrainer",
+    "ActivityPhysiologyPredictor",
+    "compute_physiological_residuals",
+    "CounterfactualDisentanglementNet",
+    "DisentangledTrainer",
+]

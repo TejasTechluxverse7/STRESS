@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stress-disentangle"
+version = "0.1.0"
+description = "Counterfactual Disentanglement of Stress from Exertion Using Wrist-Wearable Physiological Signals"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "GPL-3.0-or-later"}
+authors = [
+  {name = "Tejas Vilas", email = "149802276+TejasVilas04@users.noreply.github.com"}
+]
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.14",
+  "pandas>=2.2",
+  "scikit-learn>=1.5",
+  "xgboost>=2.1",
+  "torch>=2.5",
+  "statsmodels>=0.14",
+  "umap-learn>=0.5.6",
+  "shap>=0.46",
+  "matplotlib>=3.9",
+  "seaborn>=0.13",
+  "pyyaml>=6.0",
+  "joblib>=1.4",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

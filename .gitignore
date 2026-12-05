@@ -1,0 +1,22 @@
+# Raw datasets & archives (NEVER upload private/restricted or large datasets to GitHub)
+WESAD.zip
+*.zip
+*.pkl
+data/raw/
+data/interim/
+data/processed/
+
+# Local virtual environment & temporary/cache files
+.venv/
+.tmp/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+*.log

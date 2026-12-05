@@ -1,0 +1,206 @@
+{
+  "rf": {
+    "stress_auroc": {
+      "n_pairs": 15.0,
+      "mean_diff": -0.049019284217689855,
+      "wilcoxon_p": 0.083251953125,
+      "paired_t_p": 0.06999720475675458,
+      "cohens_d": -0.5065030085949843,
+      "cliffs_delta": -0.30666666666666664
+    },
+    "exertion_auroc": {
+      "n_pairs": 11.0,
+      "mean_diff": 0.006144052719751966,
+      "wilcoxon_p": 0.240234375,
+      "paired_t_p": 0.12971739002885913,
+      "cohens_d": 0.49784218039018924,
+      "cliffs_delta": 0.15702479338842976
+    },
+    "ex_stress_fpr": {
+      "n_pairs": 11.0,
+      "mean_diff": -0.7891817890866739,
+      "wilcoxon_p": 0.0009765625,
+      "paired_t_p": 8.429856203598269e-08,
+      "cohens_d": -4.125440070270758,
+      "cliffs_delta": -1.0
+    },
+    "intensity_rmse": {
+      "n_pairs": 26.0,
+      "mean_diff": 0.024518404041547544,
+      "wilcoxon_p": 1.2814998626708984e-06,
+      "paired_t_p": 5.3277172800513596e-08,
+      "cohens_d": 1.4992003214610252,
+      "cliffs_delta": 0.41124260355029585
+    }
+  },
+  "xgb": {
+    "stress_auroc": {
+      "n_pairs": 15.0,
+      "mean_diff": -0.046192051912063783,
+      "wilcoxon_p": 0.02312980249735946,
+      "paired_t_p": 0.11307707184753513,
+      "cohens_d": -0.43646936533172104,
+      "cliffs_delta": -0.5111111111111111
+    },
+    "exertion_auroc": {
+      "n_pairs": 11.0,
+      "mean_diff": 0.002783934730467846,
+      "wilcoxon_p": 0.3862707203664827,
+      "paired_t_p": 0.18530331021867777,
+      "cohens_d": 0.42891427126172604,
+      "cliffs_delta": 0.0743801652892562
+    },
+    "ex_stress_fpr": {
+      "n_pairs": 11.0,
+      "mean_diff": -0.7936361228614345,
+      "wilcoxon_p": 0.0009765625,
+      "paired_t_p": 1.6161159197350887e-07,
+      "cohens_d": -3.852369434165191,
+      "cliffs_delta": -1.0
+    },
+    "intensity_rmse": {
+      "n_pairs": 26.0,
+      "mean_diff": 0.021264575090014844,
+      "wilcoxon_p": 5.960464477539063e-08,
+      "paired_t_p": 5.267688874402058e-10,
+      "cohens_d": 1.9132838582161085,
+      "cliffs_delta": 0.38461538461538464
+    }
+  },
+  "svm": {
+    "stress_auroc": {
+      "n_pairs": 15.0,
+      "mean_diff": -0.0541506352069144,
+      "wilcoxon_p": 0.018566712279734197,
+      "paired_t_p": 0.03809642130421571,
+      "cohens_d": -0.5911624291619357,
+      "cliffs_delta": -0.38666666666666666
+    },
+    "exertion_auroc": {
+      "n_pairs": 11.0,
+      "mean_diff": 0.003844062708660506,
+      "wilcoxon_p": 0.0185546875,
+      "paired_t_p": 0.21853954500503323,
+      "cohens_d": 0.3958603614904233,
+      "cliffs_delta": 0.48760330578512395
+    },
+    "ex_stress_fpr": {
+      "n_pairs": 11.0,
+      "mean_diff": -0.660134444034854,
+      "wilcoxon_p": 0.0009765625,
+      "paired_t_p": 1.17990813790125e-06,
+      "cohens_d": -3.1144923059566447,
+      "cliffs_delta": -0.9834710743801653
+    },
+    "intensity_rmse": {
+      "n_pairs": 26.0,
+      "mean_diff": -0.01271508036304671,
+      "wilcoxon_p": 0.0032291412353515625,
+      "paired_t_p": 0.006203648432663049,
+      "cohens_d": -0.5861403013699148,
+      "cliffs_delta": -0.22781065088757396
+    }
+  },
+  "1d_cnn": {
+    "stress_auroc": {
+      "n_pairs": 15.0,
+      "mean_diff": -0.004409017919978313,
+      "wilcoxon_p": 0.67877197265625,
+      "paired_t_p": 0.8992195766750049,
+      "cohens_d": -0.03329868314654738,
+      "cliffs_delta": 0.022222222222222223
+    },
+    "exertion_auroc": {
+      "n_pairs": 11.0,
+      "mean_diff": 0.005118386865033368,
+      "wilcoxon_p": 0.21352435403618242,
+      "paired_t_p": 0.3787113179404258,
+      "cohens_d": 0.27770534336829134,
+      "cliffs_delta": -0.35537190082644626
+    },
+    "ex_stress_fpr": {
+      "n_pairs": 11.0,
+      "mean_diff": -0.8031585530028977,
+      "wilcoxon_p": 0.0009765625,
+      "paired_t_p": 1.1150086719638352e-07,
+      "cohens_d": -4.0060313390838385,
+      "cliffs_delta": -1.0
+    },
+    "intensity_rmse": {
+      "n_pairs": 26.0,
+      "mean_diff": -0.038513443202234696,
+      "wilcoxon_p": 9.834766387939453e-07,
+      "paired_t_p": 0.001123437252556535,
+      "cohens_d": -0.721564200937144,
+      "cliffs_delta": -0.5236686390532544
+    }
+  },
+  "cnn_lstm": {
+    "stress_auroc": {
+      "n_pairs": 15.0,
+      "mean_diff": 0.06924510950146036,
+      "wilcoxon_p": 0.04791259765625,
+      "paired_t_p": 0.042500365672198434,
+      "cohens_d": 0.5762009097120152,
+      "cliffs_delta": 0.30666666666666664
+    },
+    "exertion_auroc": {
+      "n_pairs": 11.0,
+      "mean_diff": 0.0007654949733131703,
+      "wilcoxon_p": 0.11412832776223863,
+      "paired_t_p": 0.5534776997971349,
+      "cohens_d": 0.18486614733108428,
+      "cliffs_delta": -0.3884297520661157
+    },
+    "ex_stress_fpr": {
+      "n_pairs": 11.0,
+      "mean_diff": -0.8031585530028977,
+      "wilcoxon_p": 0.0009765625,
+      "paired_t_p": 1.1150086719638352e-07,
+      "cohens_d": -4.0060313390838385,
+      "cliffs_delta": -1.0
+    },
+    "intensity_rmse": {
+      "n_pairs": 26.0,
+      "mean_diff": -0.03658798653946453,
+      "wilcoxon_p": 0.00019028782844543457,
+      "paired_t_p": 0.0008708613452981778,
+      "cohens_d": -0.7412226277396449,
+      "cliffs_delta": -0.5236686390532544
+    }
+  },
+  "transformer": {
+    "stress_auroc": {
+      "n_pairs": 15.0,
+      "mean_diff": 0.0049445824345622025,
+      "wilcoxon_p": 0.5994873046875,
+      "paired_t_p": 0.875203814547513,
+      "cohens_d": 0.04129940285101897,
+      "cliffs_delta": 0.22666666666666666
+    },
+    "exertion_auroc": {
+      "n_pairs": 11.0,
+      "mean_diff": 0.0018433812588123176,
+      "wilcoxon_p": 0.7670968684102772,
+      "paired_t_p": 0.3123418513503645,
+      "cohens_d": 0.32081103472136574,
+      "cliffs_delta": -0.2727272727272727
+    },
+    "ex_stress_fpr": {
+      "n_pairs": 11.0,
+      "mean_diff": -0.8022066253493992,
+      "wilcoxon_p": 0.0009765625,
+      "paired_t_p": 1.1251864981703779e-07,
+      "cohens_d": -4.002204599300972,
+      "cliffs_delta": -1.0
+    },
+    "intensity_rmse": {
+      "n_pairs": 26.0,
+      "mean_diff": -0.008822005465279519,
+      "wilcoxon_p": 0.007290899753570557,
+      "paired_t_p": 0.026835995791046768,
+      "cohens_d": -0.46132690707254814,
+      "cliffs_delta": -0.21893491124260356
+    }
+  }
+}

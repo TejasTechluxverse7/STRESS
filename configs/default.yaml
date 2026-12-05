@@ -1,0 +1,105 @@
+# Master Configuration: Counterfactual Disentanglement of Stress from Exertion
+experiment:
+  name: stress_exertion_disentanglement
+  seed: 42
+  deterministic: true
+  device: auto
+
+paths:
+  wesad_source: WESAD.zip
+  ppg_dalia_source: data/raw/ppg_dalia/PPG_FieldStudy.zip
+  interim_dir: data/interim
+  outputs_dir: outputs
+  checkpoints_dir: outputs/checkpoints
+  results_dir: outputs/results
+  figures_dir: outputs/figures
+
+signals:
+  bvp_hz: 64
+  acc_hz: 32
+  eda_hz: 4
+  temp_hz: 4
+  sequence_grid_hz: 32
+  filtering:
+    bvp_bandpass_hz: [0.5, 8.0]
+    bvp_order: 4
+    eda_lowpass_hz: 1.0
+    eda_order: 4
+    acc_dynamic_highpass_hz: 0.3
+    acc_order: 4
+    temp_lowpass_hz: 0.5
+
+windowing:
+  window_sec: 60.0
+  stride_sec: 5.0
+  min_label_purity: 0.85
+  min_sqi_score: 0.35
+
+eda_decomposition:
+  tau_rise_sec: 0.75
+  tau_decay_sec: 4.0
+  l1_lambda: 0.15
+  smooth_lambda: 50.0
+  max_iter: 200
+  scr_min_prominence: 0.02
+
+normalization:
+  mode: baseline_calibrated   # baseline_calibrated | population_only
+  baseline_min_windows: 5
+  clip_zscore: 8.0
+
+models:
+  classical:
+    inner_cv_folds: 2
+    rf_n_estimators: [80, 140]
+    rf_max_depth: [8, 14]
+    xgb_n_estimators: [100, 160]
+    xgb_max_depth: [3, 5]
+    xgb_learning_rate: [0.08]
+    svm_c: [0.5, 2.0]
+  deep_baselines:
+    epochs: 5
+    batch_size: 1024
+    lr: 0.006
+    weight_decay: 0.0001
+    dropout: 0.25
+    patience: 4
+  activity_physiology:
+    hidden_dims: [64, 64]
+    epochs: 22
+    batch_size: 1024
+    lr: 0.004
+    weight_decay: 0.0001
+    min_var: 0.05
+  disentangled:
+    z_activity_dim: 16
+    z_affect_dim: 16
+    hidden_dim: 96
+    epochs: 20
+    batch_size: 1024
+    lr: 0.0045
+    weight_decay: 0.0001
+    hsic_weight: 2.0
+    hsic_sigma: 1.0
+    adv_activity_weight: 0.5
+    adv_affect_weight: 0.5
+    adv_domain_weight: 0.25
+    grl_lambda: 1.0
+    recon_weight: 1.0
+    cf_consistency_weight: 1.0
+    cf_joint_weight: 0.5
+    intensity_weight: 1.0
+    joint_weight: 0.5
+
+causal:
+  max_lag: 6           # 6 steps * 5s stride = 30 seconds max causal lag
+  alpha_pc1: 0.10
+  alpha_fdr: 0.05
+  te_n_surrogates: 100
+  te_bins: 6
+
+evaluation:
+  n_bootstrap: 1000
+  ci_level: 0.95
+  noise_snrs_db: [30, 20, 15, 10, 5, 0]
+  modalities: [bvp, eda, temp, acc]

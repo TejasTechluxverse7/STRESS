@@ -1,0 +1,15 @@
+numpy>=2.0
+scipy>=1.14
+pandas>=2.2
+scikit-learn>=1.5
+xgboost>=2.1
+torch>=2.5
+statsmodels>=0.14
+umap-learn>=0.5.6
+shap>=0.46
+matplotlib>=3.9
+seaborn>=0.13
+pyyaml>=6.0
+joblib>=1.4
+tqdm>=4.66
+pytest>=8.0

@@ -1,0 +1,359 @@
+{
+  "activity_stratified": {
+    "rf": {
+      "low_sedentary": {
+        "n_windows": 7252,
+        "stress_auroc": 0.9713466167058695,
+        "exertion_auroc": null,
+        "exercise_stress_fpr": null
+      },
+      "moderate_activity": {
+        "n_windows": 7471,
+        "stress_auroc": 0.9773608368322668,
+        "exertion_auroc": 0.36431277056277056,
+        "exercise_stress_fpr": 1.0
+      },
+      "high_vigorous": {
+        "n_windows": 7252,
+        "stress_auroc": 0.7829697818691215,
+        "exertion_auroc": 0.9854189806754238,
+        "exercise_stress_fpr": 0.9858088930936613
+      }
+    },
+    "xgb": {
+      "low_sedentary": {
+        "n_windows": 7252,
+        "stress_auroc": 0.9713655913243258,
+        "exertion_auroc": null,
+        "exercise_stress_fpr": null
+      },
+      "moderate_activity": {
+        "n_windows": 7471,
+        "stress_auroc": 0.9870572293521737,
+        "exertion_auroc": 0.30943015318015316,
+        "exercise_stress_fpr": 1.0
+      },
+      "high_vigorous": {
+        "n_windows": 7252,
+        "stress_auroc": 0.9290074044426656,
+        "exertion_auroc": 0.9868635793205124,
+        "exercise_stress_fpr": 0.988647114474929
+      }
+    },
+    "svm": {
+      "low_sedentary": {
+        "n_windows": 7252,
+        "stress_auroc": 0.9688488047699798,
+        "exertion_auroc": null,
+        "exercise_stress_fpr": null
+      },
+      "moderate_activity": {
+        "n_windows": 7471,
+        "stress_auroc": 0.9870365262618699,
+        "exertion_auroc": 0.25786713286713286,
+        "exercise_stress_fpr": 1.0
+      },
+      "high_vigorous": {
+        "n_windows": 7252,
+        "stress_auroc": 0.8352511506904142,
+        "exertion_auroc": 0.9806147676852879,
+        "exercise_stress_fpr": 0.8539892778303374
+      }
+    },
+    "1d_cnn": {
+      "low_sedentary": {
+        "n_windows": 7252,
+        "stress_auroc": 0.8378673554510147,
+        "exertion_auroc": null,
+        "exercise_stress_fpr": null
+      },
+      "moderate_activity": {
+        "n_windows": 7471,
+        "stress_auroc": 0.8532227699265573,
+        "exertion_auroc": 0.6038752913752914,
+        "exercise_stress_fpr": 1.0
+      },
+      "high_vigorous": {
+        "n_windows": 7252,
+        "stress_auroc": 0.958375025015009,
+        "exertion_auroc": 0.9916446577735908,
+        "exercise_stress_fpr": 1.0
+      }
+    },
+    "cnn_lstm": {
+      "low_sedentary": {
+        "n_windows": 7252,
+        "stress_auroc": 0.7830269473770582,
+        "exertion_auroc": null,
+        "exercise_stress_fpr": null
+      },
+      "moderate_activity": {
+        "n_windows": 7471,
+        "stress_auroc": 0.7368156376451638,
+        "exertion_auroc": 0.318452380952381,
+        "exercise_stress_fpr": 1.0
+      },
+      "high_vigorous": {
+        "n_windows": 7252,
+        "stress_auroc": 0.8793275965579348,
+        "exertion_auroc": 0.9941221846356302,
+        "exercise_stress_fpr": 1.0
+      }
+    },
+    "transformer": {
+      "low_sedentary": {
+        "n_windows": 7252,
+        "stress_auroc": 0.9276602073190745,
+        "exertion_auroc": null,
+        "exercise_stress_fpr": null
+      },
+      "moderate_activity": {
+        "n_windows": 7471,
+        "stress_auroc": 0.8957048433878003,
+        "exertion_auroc": 0.21224608724608726,
+        "exercise_stress_fpr": 0.6923076923076923
+      },
+      "high_vigorous": {
+        "n_windows": 7252,
+        "stress_auroc": 0.9013908345007003,
+        "exertion_auroc": 0.9909505328536623,
+        "exercise_stress_fpr": 1.0
+      }
+    },
+    "disentangled_full": {
+      "low_sedentary": {
+        "n_windows": 7252,
+        "stress_auroc": 0.9582452409605601,
+        "exertion_auroc": null,
+        "exercise_stress_fpr": null
+      },
+      "moderate_activity": {
+        "n_windows": 7471,
+        "stress_auroc": 0.9300268939821459,
+        "exertion_auroc": 0.4291958041958042,
+        "exercise_stress_fpr": 0.38461538461538464
+      },
+      "high_vigorous": {
+        "n_windows": 7252,
+        "stress_auroc": 0.7052231338803281,
+        "exertion_auroc": 0.9922553917902678,
+        "exercise_stress_fpr": 0.19709870703248186
+      }
+    }
+  },
+  "cross_dataset": {
+    "wesad_to_dalia_per_activity": {
+      "cycling": {
+        "n_windows": 897,
+        "wesad_only_xgb_stress_fpr": 0.9643255295429208,
+        "wesad_only_xgb_mean_p_stress": 0.9600233435630798,
+        "oof_rf_stress_fpr": 0.9855072463768116,
+        "oof_rf_mean_p_stress": 0.8122005462646484,
+        "oof_xgb_stress_fpr": 0.9643255295429208,
+        "oof_xgb_mean_p_stress": 0.9603200554847717,
+        "oof_svm_stress_fpr": 0.5830546265328874,
+        "oof_svm_mean_p_stress": 0.5848130583763123,
+        "oof_1d_cnn_stress_fpr": 1.0,
+        "oof_1d_cnn_mean_p_stress": 0.9999975562095642,
+        "oof_cnn_lstm_stress_fpr": 1.0,
+        "oof_cnn_lstm_mean_p_stress": 0.9998664855957031,
+        "oof_transformer_stress_fpr": 1.0,
+        "oof_transformer_mean_p_stress": 0.9999999403953552,
+        "oof_disentangled_full_stress_fpr": 0.16387959866220736,
+        "oof_disentangled_full_mean_p_stress": 0.1808147430419922
+      },
+      "driving": {
+        "n_windows": 1883,
+        "wesad_only_xgb_stress_fpr": 0.9867233138608603,
+        "wesad_only_xgb_mean_p_stress": 0.9800638556480408,
+        "oof_rf_stress_fpr": 0.9978757302177377,
+        "oof_rf_mean_p_stress": 0.7706054449081421,
+        "oof_xgb_stress_fpr": 0.9851301115241635,
+        "oof_xgb_mean_p_stress": 0.9788139462471008,
+        "oof_svm_stress_fpr": 0.7376526818906001,
+        "oof_svm_mean_p_stress": 0.7121703624725342,
+        "oof_1d_cnn_stress_fpr": 0.9686670207116304,
+        "oof_1d_cnn_mean_p_stress": 0.9519227743148804,
+        "oof_cnn_lstm_stress_fpr": 0.9670738183749337,
+        "oof_cnn_lstm_mean_p_stress": 0.9513317346572876,
+        "oof_transformer_stress_fpr": 0.9070631970260223,
+        "oof_transformer_mean_p_stress": 0.8714198470115662,
+        "oof_disentangled_full_stress_fpr": 0.12055231014338821,
+        "oof_disentangled_full_mean_p_stress": 0.13707731664180756
+      },
+      "lunch_break": {
+        "n_windows": 4116,
+        "wesad_only_xgb_stress_fpr": 0.8447521865889213,
+        "wesad_only_xgb_mean_p_stress": 0.8245762586593628,
+        "oof_rf_stress_fpr": 0.8090379008746356,
+        "oof_rf_mean_p_stress": 0.6742083430290222,
+        "oof_xgb_stress_fpr": 0.8364917395529641,
+        "oof_xgb_mean_p_stress": 0.8154729008674622,
+        "oof_svm_stress_fpr": 0.5454324586977648,
+        "oof_svm_mean_p_stress": 0.5482049584388733,
+        "oof_1d_cnn_stress_fpr": 0.7213313896987367,
+        "oof_1d_cnn_mean_p_stress": 0.7069465517997742,
+        "oof_cnn_lstm_stress_fpr": 0.8170553935860059,
+        "oof_cnn_lstm_mean_p_stress": 0.8009915351867676,
+        "oof_transformer_stress_fpr": 0.6807580174927114,
+        "oof_transformer_mean_p_stress": 0.669765293598175,
+        "oof_disentangled_full_stress_fpr": 0.1686103012633625,
+        "oof_disentangled_full_mean_p_stress": 0.17095348238945007
+      },
+      "sitting": {
+        "n_windows": 1244,
+        "wesad_only_xgb_stress_fpr": 0.011254019292604502,
+        "wesad_only_xgb_mean_p_stress": 0.01148730143904686,
+        "oof_rf_stress_fpr": 0.01527331189710611,
+        "oof_rf_mean_p_stress": 0.03129852935671806,
+        "oof_xgb_stress_fpr": 0.01045016077170418,
+        "oof_xgb_mean_p_stress": 0.010983794927597046,
+        "oof_svm_stress_fpr": 0.008038585209003215,
+        "oof_svm_mean_p_stress": 0.016958916559815407,
+        "oof_1d_cnn_stress_fpr": 0.2861736334405145,
+        "oof_1d_cnn_mean_p_stress": 0.2934570908546448,
+        "oof_cnn_lstm_stress_fpr": 0.3770096463022508,
+        "oof_cnn_lstm_mean_p_stress": 0.3609738349914551,
+        "oof_transformer_stress_fpr": 0.17926045016077172,
+        "oof_transformer_mean_p_stress": 0.19944164156913757,
+        "oof_disentangled_full_stress_fpr": 0.001607717041800643,
+        "oof_disentangled_full_mean_p_stress": 0.0036746442783623934
+      },
+      "stairs": {
+        "n_windows": 859,
+        "wesad_only_xgb_stress_fpr": 0.9988358556461001,
+        "wesad_only_xgb_mean_p_stress": 0.9871950745582581,
+        "oof_rf_stress_fpr": 0.9906868451688009,
+        "oof_rf_mean_p_stress": 0.8546062111854553,
+        "oof_xgb_stress_fpr": 0.9988358556461001,
+        "oof_xgb_mean_p_stress": 0.9843665361404419,
+        "oof_svm_stress_fpr": 0.9511059371362048,
+        "oof_svm_mean_p_stress": 0.8947863578796387,
+        "oof_1d_cnn_stress_fpr": 1.0,
+        "oof_1d_cnn_mean_p_stress": 1.0,
+        "oof_cnn_lstm_stress_fpr": 1.0,
+        "oof_cnn_lstm_mean_p_stress": 0.9998915791511536,
+        "oof_transformer_stress_fpr": 1.0,
+        "oof_transformer_mean_p_stress": 0.9999998807907104,
+        "oof_disentangled_full_stress_fpr": 0.3259604190919674,
+        "oof_disentangled_full_mean_p_stress": 0.3310776948928833
+      },
+      "table_soccer": {
+        "n_windows": 596,
+        "wesad_only_xgb_stress_fpr": 0.9983221476510067,
+        "wesad_only_xgb_mean_p_stress": 0.9969014525413513,
+        "oof_rf_stress_fpr": 1.0,
+        "oof_rf_mean_p_stress": 0.9010552763938904,
+        "oof_xgb_stress_fpr": 0.9983221476510067,
+        "oof_xgb_mean_p_stress": 0.9977402687072754,
+        "oof_svm_stress_fpr": 0.8825503355704698,
+        "oof_svm_mean_p_stress": 0.7985274791717529,
+        "oof_1d_cnn_stress_fpr": 0.9614093959731543,
+        "oof_1d_cnn_mean_p_stress": 0.9568299055099487,
+        "oof_cnn_lstm_stress_fpr": 0.9932885906040269,
+        "oof_cnn_lstm_mean_p_stress": 0.9851948618888855,
+        "oof_transformer_stress_fpr": 0.9681208053691275,
+        "oof_transformer_mean_p_stress": 0.9580799341201782,
+        "oof_disentangled_full_stress_fpr": 0.697986577181208,
+        "oof_disentangled_full_mean_p_stress": 0.6812276244163513
+      },
+      "walking": {
+        "n_windows": 1428,
+        "wesad_only_xgb_stress_fpr": 1.0,
+        "wesad_only_xgb_mean_p_stress": 0.9696372151374817,
+        "oof_rf_stress_fpr": 0.9831932773109243,
+        "oof_rf_mean_p_stress": 0.779174268245697,
+        "oof_xgb_stress_fpr": 0.9978991596638656,
+        "oof_xgb_mean_p_stress": 0.9588400721549988,
+        "oof_svm_stress_fpr": 0.9670868347338936,
+        "oof_svm_mean_p_stress": 0.8247267007827759,
+        "oof_1d_cnn_stress_fpr": 1.0,
+        "oof_1d_cnn_mean_p_stress": 0.9999308586120605,
+        "oof_cnn_lstm_stress_fpr": 1.0,
+        "oof_cnn_lstm_mean_p_stress": 0.9997464418411255,
+        "oof_transformer_stress_fpr": 0.9971988795518207,
+        "oof_transformer_mean_p_stress": 0.9972927570343018,
+        "oof_disentangled_full_stress_fpr": 0.14215686274509803,
+        "oof_disentangled_full_mean_p_stress": 0.14519160985946655
+      },
+      "working": {
+        "n_windows": 2586,
+        "wesad_only_xgb_stress_fpr": 0.7652745552977571,
+        "wesad_only_xgb_mean_p_stress": 0.7551751732826233,
+        "oof_rf_stress_fpr": 0.754447022428461,
+        "oof_rf_mean_p_stress": 0.6366382241249084,
+        "oof_xgb_stress_fpr": 0.7362722351121423,
+        "oof_xgb_mean_p_stress": 0.7399921417236328,
+        "oof_svm_stress_fpr": 0.360015467904099,
+        "oof_svm_mean_p_stress": 0.39749717712402344,
+        "oof_1d_cnn_stress_fpr": 0.6252900232018561,
+        "oof_1d_cnn_mean_p_stress": 0.5976955890655518,
+        "oof_cnn_lstm_stress_fpr": 0.7490332559938129,
+        "oof_cnn_lstm_mean_p_stress": 0.7188664674758911,
+        "oof_transformer_stress_fpr": 0.6415313225058005,
+        "oof_transformer_mean_p_stress": 0.6199369430541992,
+        "oof_disentangled_full_stress_fpr": 0.07037896365042537,
+        "oof_disentangled_full_mean_p_stress": 0.08213872462511063
+      }
+    },
+    "dalia_to_wesad_per_condition": {
+      "amusement": {
+        "n_windows": 991,
+        "dalia_only_xgb_exertion_fpr": 0.0,
+        "dalia_only_xgb_mean_intensity": 0.061651915311813354,
+        "oof_rf_exertion_fpr": 0.0,
+        "oof_xgb_exertion_fpr": 0.0,
+        "oof_svm_exertion_fpr": 0.0,
+        "oof_1d_cnn_exertion_fpr": 0.045408678102926335,
+        "oof_cnn_lstm_exertion_fpr": 0.0,
+        "oof_transformer_exertion_fpr": 0.0,
+        "oof_disentangled_full_exertion_fpr": 0.0
+      },
+      "baseline": {
+        "n_windows": 3397,
+        "dalia_only_xgb_exertion_fpr": 0.00029437739181630853,
+        "dalia_only_xgb_mean_intensity": 0.05160073563456535,
+        "oof_rf_exertion_fpr": 0.0,
+        "oof_xgb_exertion_fpr": 0.0,
+        "oof_svm_exertion_fpr": 0.0,
+        "oof_1d_cnn_exertion_fpr": 0.0038269060936120106,
+        "oof_cnn_lstm_exertion_fpr": 0.0,
+        "oof_transformer_exertion_fpr": 0.00029437739181630853,
+        "oof_disentangled_full_exertion_fpr": 0.0
+      },
+      "meditation": {
+        "n_windows": 2109,
+        "dalia_only_xgb_exertion_fpr": 0.002370791844476055,
+        "dalia_only_xgb_mean_intensity": 0.08522684127092361,
+        "oof_rf_exertion_fpr": 0.0,
+        "oof_xgb_exertion_fpr": 0.0,
+        "oof_svm_exertion_fpr": 0.006164058795637743,
+        "oof_1d_cnn_exertion_fpr": 0.027501185395922237,
+        "oof_cnn_lstm_exertion_fpr": 0.0,
+        "oof_transformer_exertion_fpr": 0.0,
+        "oof_disentangled_full_exertion_fpr": 0.0
+      },
+      "stress": {
+        "n_windows": 1869,
+        "dalia_only_xgb_exertion_fpr": 0.012306046013911182,
+        "dalia_only_xgb_mean_intensity": 0.13628821074962616,
+        "oof_rf_exertion_fpr": 0.03317281968967362,
+        "oof_xgb_exertion_fpr": 0.005350454788657036,
+        "oof_svm_exertion_fpr": 0.010165864098448368,
+        "oof_1d_cnn_exertion_fpr": 0.03584804708400214,
+        "oof_cnn_lstm_exertion_fpr": 0.01765650080256822,
+        "oof_transformer_exertion_fpr": 0.0299625468164794,
+        "oof_disentangled_full_exertion_fpr": 0.014446227929373997
+      }
+    }
+  },
+  "activity_shift_extrapolation": {
+    "n_heldout_vigorous_windows": 605,
+    "xgb_vigorous_exertion_recall": 0.6611570247933884,
+    "xgb_vigorous_stress_fpr": 0.9983471074380166,
+    "xgb_vigorous_intensity_rmse": 0.5590146275295967,
+    "disentangled_vigorous_exertion_recall": 0.5388429752066116,
+    "disentangled_vigorous_stress_fpr": 0.8545454545454545,
+    "disentangled_vigorous_intensity_rmse": 0.5876837961768894
+  }
+}

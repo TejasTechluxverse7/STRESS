@@ -1,0 +1,49 @@
+ablations:
+  full_model:
+    description: "Full Counterfactual Disentangled Model (Residuals + HSIC + Adv + CF)"
+    use_residuals: true
+    hsic_weight: 2.0
+    adv_activity_weight: 0.5
+    adv_affect_weight: 0.5
+    cf_consistency_weight: 1.0
+    cf_joint_weight: 0.5
+  no_residuals:
+    description: "Without activity-conditioned physiological residuals"
+    use_residuals: false
+    hsic_weight: 2.0
+    adv_activity_weight: 0.5
+    adv_affect_weight: 0.5
+    cf_consistency_weight: 1.0
+    cf_joint_weight: 0.5
+  no_hsic:
+    description: "Without HSIC independence penalty"
+    use_residuals: true
+    hsic_weight: 0.0
+    adv_activity_weight: 0.5
+    adv_affect_weight: 0.5
+    cf_consistency_weight: 1.0
+    cf_joint_weight: 0.5
+  no_adversarial:
+    description: "Without GRL adversarial disentanglement"
+    use_residuals: true
+    hsic_weight: 2.0
+    adv_activity_weight: 0.0
+    adv_affect_weight: 0.0
+    cf_consistency_weight: 1.0
+    cf_joint_weight: 0.5
+  no_counterfactual:
+    description: "Without counterfactual latent swapping & consistency"
+    use_residuals: true
+    hsic_weight: 2.0
+    adv_activity_weight: 0.5
+    adv_affect_weight: 0.5
+    cf_consistency_weight: 0.0
+    cf_joint_weight: 0.0
+  standard_multitask:
+    description: "Shared encoder without disentanglement (no residuals/HSIC/Adv/CF)"
+    use_residuals: false
+    hsic_weight: 0.0
+    adv_activity_weight: 0.0
+    adv_affect_weight: 0.0
+    cf_consistency_weight: 0.0
+    cf_joint_weight: 0.0

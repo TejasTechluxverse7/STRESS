@@ -1,0 +1,60 @@
+{
+  "latent_disentanglement": {
+    "loso_per_fold_nhsic_mean": 0.34363981966788953,
+    "loso_per_fold_nhsic_ci_low": 0.29018551453661456,
+    "loso_per_fold_nhsic_ci_high": 0.39819814486858934,
+    "test_oof_nhsic": 0.10070638358592987,
+    "probe_auroc_stress_from_z_affect": 0.9960492521429611,
+    "probe_auroc_stress_from_z_activity": 0.8844592033589137,
+    "probe_auroc_exertion_from_z_activity": 0.9976926609307949,
+    "probe_auroc_exertion_from_z_affect": 0.7793729653249286,
+    "probe_auroc_dataset_from_z_affect_rest": 0.757011700948499
+  },
+  "counterfactual_consistency": {
+    "available": true,
+    "is_real": false,
+    "note": "Counterfactual latent-swapped combinations on unseen test subjects; NOT real dual-task ground truth.",
+    "n_pairs": 800,
+    "mean_abs_delta_p_stress_under_activity_swap": 0.020991383120417595,
+    "mean_abs_delta_p_exertion_under_affect_swap": 0.012954476289451122,
+    "latent_cycle_mse": 0.019314022734761238,
+    "cf_stress_auroc_after_swap": 0.9520966350301984,
+    "cf_exertion_auroc_after_swap": 0.9953650185509352,
+    "cf_synthetic_joint_metrics": {
+      "n_samples": 800.0,
+      "pos_rate": 0.0375,
+      "auroc": 0.9729870129870131,
+      "auprc": 0.7461611826719785,
+      "f1": 0.5833333333333334,
+      "balanced_accuracy": 0.7307359307359307,
+      "accuracy": 0.975,
+      "sensitivity": 0.4666666666666667,
+      "specificity": 0.9948051948051948,
+      "fpr": 0.005194805194805195,
+      "brier": 0.02004619450226444,
+      "ece": 0.019909524216796988,
+      "tn": 766.0,
+      "fp": 4.0,
+      "fn": 16.0,
+      "tp": 14.0
+    },
+    "cf_reencoded_joint_metrics": {
+      "n_samples": 800.0,
+      "pos_rate": 0.0375,
+      "auroc": 0.9420779220779221,
+      "auprc": 0.7432377345006916,
+      "f1": 0.5333333333333333,
+      "balanced_accuracy": 0.698051948051948,
+      "accuracy": 0.97375,
+      "sensitivity": 0.4,
+      "specificity": 0.9961038961038962,
+      "fpr": 0.003896103896103896,
+      "brier": 0.021120905971736548,
+      "ece": 0.021621680225844278,
+      "tn": 767.0,
+      "fp": 3.0,
+      "fn": 18.0,
+      "tp": 12.0
+    }
+  }
+}
